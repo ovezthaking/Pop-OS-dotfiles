@@ -178,6 +178,40 @@ alias nr="npm run"
 alias cr="cargo run"
 alias cb="cargo build"
 
+# system
+megaupdate() {
+    echo "1. Aktualizacja pakietów APT..."
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && sudo apt clean
+
+    if command -v flatpak &> /dev/null; then
+        echo "2. Aktualizacja pakietów Flatpak..."
+        flatpak update -y
+    fi
+
+    if command -v snap &> /dev/null; then
+        echo "3. Aktualizacja pakietów Snap..."
+        sudo snap refresh
+    fi
+
+    echo " System jest lśniąco czysty i zaktualizowany!"
+    notify-send "Aktualizacja zakończona" "Twój system jest już w pełni odświeżony!" -i system-software-update
+
+    paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null
+}
+
+fresh() {
+    echo -e "\e[1;34m==> Rozpoczynam pełną aktualizację systemu...<==\e[0m"
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+
+    notify-send "Aktualizacja zakończona" "Twój system jest już w pełni odświeżony!" -i system-software-update
+
+    paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null
+
+    echo -e "\e[1;32m==> Gotowe! <==\e[0m"
+}
+
+alias off="shutdown now"
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
