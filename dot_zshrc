@@ -210,7 +210,10 @@ fresh() {
     echo -e "\e[1;32m==> Gotowe! <==\e[0m"
 }
 
-alias off="shutdown now"
+off() {
+    paplay /usr/share/sounds/freedesktop/stereo/service-logout.oga
+    systemctl poweroff
+}
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
