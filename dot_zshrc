@@ -210,6 +210,16 @@ fresh() {
     echo -e "\e[1;32m==> Gotowe! <==\e[0m"
 }
 
+freshsystem() {
+	echo -e "\e[1;34m==> Rozpoczynam pełną aktualizację systemu...<==\e[0m"
+
+	sudo apt update && sudo apt full-upgrade && sudo apt autoremove
+	
+	notify-send "Aktualizacja zakończona" "Full upgrade skończony!" -i system-software-update
+	paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null
+	echo -e "\e[1;32m==> Gotowe! <==\e[0m"
+}
+
 off() {
     paplay /usr/share/sounds/freedesktop/stereo/service-logout.oga
     systemctl poweroff
