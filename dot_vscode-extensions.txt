@@ -1,5 +1,6 @@
 abusaidm.html-snippets
 alexisvt.flutter-snippets
+batisteo.vscode-django
 be5invis.vscode-icontheme-nomo-dark
 bmewburn.vscode-intelephense-client
 bradlc.vscode-tailwindcss
@@ -35,6 +36,10 @@ ms-ceintl.vscode-language-pack-pl
 ms-dotnettools.csdevkit
 ms-dotnettools.csharp
 ms-dotnettools.vscode-dotnet-runtime
+ms-mssql.data-workspace-vscode
+ms-mssql.mssql
+ms-mssql.sql-bindings-vscode
+ms-mssql.sql-database-projects-vscode
 ms-python.debugpy
 ms-python.flake8
 ms-python.isort
